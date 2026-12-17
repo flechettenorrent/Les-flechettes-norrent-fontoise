@@ -39,6 +39,33 @@ for(let n=4;n<=40;n++)for(const format of ['groups-ab','groups-double','groups-s
  }
  total++;
 }
+for(const format of ['groups-ab','double','single','groups-single']){
+ for(const count of [1,2,3])for(const n of [12,16,19,24]){
+  S=fresh();
+  Object.assign(S.config,{format,categories:count,finalBoC:3,grandBoC:5});
+  const html=setup();
+  test(html.includes('id="categories"')&&html.includes('id="finalBoC"')===(count===3)&&html.includes('id="grandBoB"')===(count>=2),'Sélecteurs');
+  S.players=Array.from({length:n},(_,i)=>({id:'P'+i,name:'J'+i}));
+  start(false);
+  while(S.phase==='groups'&&!groupsDone()){
+   const m=match(Object.values(S.assign)[0]);test(m,'Poule bloquée');result(m.id,2,0);
+  }
+  if(S.phase==='groups')beginPlayoffs();
+  test(Object.keys(S.brackets).join('')==='ABC'.slice(0,count),'Tableaux');
+  const ids=Object.values(S.brackets).flatMap(b=>b.entries);
+  test(ids.length===new Set(ids).size&&ids.length===(count===1&&format==='groups-single'?S.groups.length*2:n),'Participants');
+  if(n===16&&count===3)for(const group of S.groups)standings(group).forEach((p,i)=>test(S.brackets['AABC'[i]].entries.includes(p.id),'Répartition'));
+  let limit=200;
+  while(!Object.values(S.brackets).every(champion)){
+   const m=match(Object.values(S.assign)[0]);test(m&&--limit,'Tableau bloqué '+format+count+n);
+   const b=S.brackets[m.phase],g=goal(m);
+   if(m.phase==='C')test(g===([b.final,b.reset].includes(m.id)?5:3),'Manches C');
+   result(m.id,0,g);
+  }
+  for(const cat of categories())test(bracketView(cat).includes('Catégorie '+cat)&&docs().includes('Tableau '+cat)&&resultsView().includes('Catégorie '+cat),'Affichage');
+  total++;
+ }
+}
 test(resets.size===2,'Finales décisives A/B');
 console.log(total+' simulations terminées ; croisements exacts A/B vérifiés.');`,ctx);
 }

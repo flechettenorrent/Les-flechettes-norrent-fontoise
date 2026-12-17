@@ -12,4 +12,8 @@ Formats : individuel/doublette/triplette, poules seules, simple KO, double KO, p
 
 Les manches gagnantes se règlent avant le lancement pour les poules, les tableaux A et B et chaque grande finale. La finale décisive reprend le réglage de sa grande finale. Les formats à tableau unique utilisent les réglages A. Les anciennes sauvegardes conservent leurs valeurs communes.
 
-Tests : npm test (222 simulations par version, formats et tailles 4–40, croisements A/B et nombre de défaites). L'interface a été testée dans Chromium à une largeur de téléphone ; serveur testé localement (authentification, révision, données privées). Pas de mise en production ni test sur téléphone Android physique.
+Tests : npm test (270 simulations par version, formats et tailles 4–40, croisements A/B et nombre de défaites). L'interface a été testée dans Chromium à une largeur de téléphone ; serveur testé localement (authentification, révision, données privées). Pas de mise en production ni test sur téléphone Android physique.
+
+Nombre de catégories
+Dans Créer, choisir le format puis 1 (A), 2 (A/B) ou 3 (A/B/C). Le format poules uniquement ne crée aucun tableau. En KO direct, prévoir au moins deux inscrits par catégorie. Les inscrits sont répartis à tour de rôle dans les tableaux après le tirage ou selon l’ordre d’inscription.
+Après les poules, le format Double KO tous qualifiés envoie tout le monde en A avec une catégorie. Avec deux catégories, les deux premiers vont en A et les autres en B. Avec trois catégories, chaque poule doit compter au moins trois inscrits. Les places sont réparties par rang (4 inscrits donnent A/A/B/C, 6 donnent A/A/B/B/C/C). Une catégorie avec un seul qualifié le déclare vainqueur sans match.
